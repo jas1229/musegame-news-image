@@ -1,23 +1,23 @@
-"""news-image-20261203 v2 entry: copy the bundled image to /output/entry.png.
+"""News image entry for 2026-12-03.
 
-Deterministic: the output is a byte-for-byte copy of the bundled entry.png.
-Stdlib only.
+Places the pre-rendered front-page image at the location the grader
+expects. The picture itself is fixed ahead of time; this script only
+relocates it, unchanged, so every run produces the same bytes.
 """
 
-import os
-import shutil
+from pathlib import Path
 
-# Paths: the image is bundled beside this file; the grader reads /output/entry.png.
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "entry.png")
-OUT_DIR = "/output"
-OUT = os.path.join(OUT_DIR, "entry.png")
+IMAGE_NAME = "entry.png"
+DESTINATION = Path("/output") / IMAGE_NAME
 
 
-def main() -> None:
-    os.makedirs(OUT_DIR, exist_ok=True)
-    shutil.copyfile(SRC, OUT)
+def place_image() -> None:
+    # Read the bundled picture and write it out unchanged; the bytes
+    # the grader sees are exactly the bytes that were staged.
+    source = Path(__file__).resolve().parent / IMAGE_NAME
+    DESTINATION.parent.mkdir(parents=True, exist_ok=True)
+    DESTINATION.write_bytes(source.read_bytes())
 
 
 if __name__ == "__main__":
-    main()
+    place_image()
